@@ -1,0 +1,467 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Dark Ninja Animated Background */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, #0d0d0d 0%, #000000 70%, #000000 100%);
+}
+
+/* Ninja Stars Animation */
+.ninja-stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #333, transparent),
+        radial-gradient(1px 1px at 40px 70px, #444, transparent),
+        radial-gradient(2px 2px at 90px 40px, #222, transparent),
+        radial-gradient(1px 1px at 130px 80px, #555, transparent),
+        radial-gradient(2px 2px at 160px 30px, #333, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: ninja-drift 25s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes ninja-drift {
+    from { transform: translateX(0) translateY(0); }
+    to { transform: translateX(-200px) translateY(-50px); }
+}
+
+/* Shadow Particles */
+.shadow-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.shadow-particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(50, 50, 50, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadow-float 20s infinite linear;
+    opacity: 0.4;
+}
+
+.shadow-particle:nth-child(1) {
+    width: 8px;
+    height: 8px;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 18s;
+}
+
+.shadow-particle:nth-child(2) {
+    width: 12px;
+    height: 12px;
+    left: 25%;
+    animation-delay: 3s;
+    animation-duration: 22s;
+}
+
+.shadow-particle:nth-child(3) {
+    width: 6px;
+    height: 6px;
+    left: 40%;
+    animation-delay: 6s;
+    animation-duration: 16s;
+}
+
+.shadow-particle:nth-child(4) {
+    width: 10px;
+    height: 10px;
+    left: 55%;
+    animation-delay: 9s;
+    animation-duration: 24s;
+}
+
+.shadow-particle:nth-child(5) {
+    width: 8px;
+    height: 8px;
+    left: 70%;
+    animation-delay: 12s;
+    animation-duration: 20s;
+}
+
+.shadow-particle:nth-child(6) {
+    width: 14px;
+    height: 14px;
+    left: 85%;
+    animation-delay: 15s;
+    animation-duration: 18s;
+}
+
+.shadow-particle:nth-child(7) {
+    width: 6px;
+    height: 6px;
+    left: 15%;
+    animation-delay: 2s;
+    animation-duration: 26s;
+}
+
+.shadow-particle:nth-child(8) {
+    width: 10px;
+    height: 10px;
+    left: 60%;
+    animation-delay: 8s;
+    animation-duration: 14s;
+}
+
+.shadow-particle:nth-child(9) {
+    width: 8px;
+    height: 8px;
+    left: 80%;
+    animation-delay: 11s;
+    animation-duration: 21s;
+}
+
+.shadow-particle:nth-child(10) {
+    width: 12px;
+    height: 12px;
+    left: 35%;
+    animation-delay: 5s;
+    animation-duration: 19s;
+}
+
+@keyframes shadow-float {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-100px) rotate(180deg) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Smoke Trails */
+.smoke-trails {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.smoke {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(100, 100, 100, 0.3), transparent);
+    animation: smoke-rise 15s infinite linear;
+    opacity: 0.2;
+}
+
+.smoke:nth-child(1) {
+    left: 20%;
+    animation-delay: 0s;
+    animation-duration: 12s;
+}
+
+.smoke:nth-child(2) {
+    left: 40%;
+    animation-delay: 4s;
+    animation-duration: 16s;
+}
+
+.smoke:nth-child(3) {
+    left: 60%;
+    animation-delay: 8s;
+    animation-duration: 14s;
+}
+
+.smoke:nth-child(4) {
+    left: 80%;
+    animation-delay: 2s;
+    animation-duration: 18s;
+}
+
+.smoke:nth-child(5) {
+    left: 90%;
+    animation-delay: 6s;
+    animation-duration: 13s;
+}
+
+@keyframes smoke-rise {
+    0% {
+        transform: translateY(100vh) scaleY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.2;
+        transform: scaleY(1);
+    }
+    80% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(-200px) scaleY(0);
+        opacity: 0;
+    }
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #666666 0%, #333333 50%, #000000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 30px rgba(100, 100, 100, 0.5);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #666666;
+    font-weight: 300;
+    text-shadow: 0 0 10px rgba(100, 100, 100, 0.3);
+}
+
+/* Social Grid */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Social Buttons */
+.social-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px solid rgba(100, 100, 100, 0.2);
+    border-radius: 20px;
+    text-decoration: none;
+    color: #cccccc;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.social-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.6s;
+}
+
+.social-button:hover::before {
+    left: 100%;
+}
+
+.social-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+    transition: all 0.4s ease;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.social-button:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.social-button:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(30, 30, 30, 0.9);
+}
+
+.social-button .icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    transition: all 0.4s ease;
+    z-index: 2;
+    position: relative;
+}
+
+.social-button:hover .icon {
+    transform: scale(1.3) rotate(5deg);
+    filter: drop-shadow(0 0 20px currentColor);
+}
+
+.social-button span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    position: relative;
+}
+
+/* Platform-specific ninja colors and effects */
+.instagram:hover {
+    background: linear-gradient(135deg, rgba(225, 48, 108, 0.1), rgba(255, 204, 119, 0.1));
+    box-shadow: 0 25px 50px rgba(225, 48, 108, 0.4);
+    color: #E1306C;
+    border-color: rgba(225, 48, 108, 0.5);
+}
+
+.x-twitter:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(200, 200, 200, 0.1));
+    box-shadow: 0 25px 50px rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.youtube:hover {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 87, 87, 0.1));
+    box-shadow: 0 25px 50px rgba(255, 0, 0, 0.4);
+    color: #FF0000;
+    border-color: rgba(255, 0, 0, 0.5);
+}
+
+.snapchat:hover {
+    background: linear-gradient(135deg, rgba(255, 252, 0, 0.1), rgba(255, 255, 102, 0.1));
+    box-shadow: 0 25px 50px rgba(255, 252, 0, 0.4);
+    color: #FFFC00;
+    border-color: rgba(255, 252, 0, 0.5);
+}
+
+.whatsapp:hover {
+    background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(128, 255, 128, 0.1));
+    box-shadow: 0 25px 50px rgba(37, 211, 102, 0.4);
+    color: #25D366;
+    border-color: rgba(37, 211, 102, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .social-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        max-width: 600px;
+    }
+    
+    .social-button {
+        padding: 1.5rem 1rem;
+    }
+    
+    .social-button .icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .social-button span {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .social-button {
+        padding: 1.2rem 0.8rem;
+    }
+    
+    .social-button .icon {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .social-button span {
+        font-size: 0.9rem;
+    }
+}
+
+/* Performance optimizations */
+.social-button,
+.shadow-particle,
+.ninja-stars,
+.smoke {
+    will-change: transform;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .shadow-particle,
+    .ninja-stars,
+    .smoke,
+    .social-button::before,
+    .social-button::after {
+        animation: none;
+    }
+    
+    .social-button:hover {
+        transform: none;
+    }
+}
